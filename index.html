@@ -15,6 +15,7 @@
 
 .item-info select{margin-top:6px;padding:7px}
 .nav-btn{width:auto;flex:1;max-width:130px}.news-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;color:var(--text);text-decoration:none;line-height:1.6}.news-card b{display:block;font-size:14px}.news-card small{color:var(--muted);font-size:11px}
+#languageBtn{padding:4px;white-space:nowrap}#languageBtn span{display:inline-block;padding:5px 9px;border-radius:7px;color:var(--muted)}#languageBtn span.on{background:var(--purple);color:#fff}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -151,7 +152,7 @@ function setLang(l){
   $$('[data-en]').forEach(el=>el.innerHTML=el.dataset[l]);
   $$('option').forEach(o=>{if(o.closest('#languageSelect'))return;o.dataset.full??=o.textContent;const p=o.dataset.full.split(' / ');if(p[1])o.textContent=p[l==='ar'?1:0]});
   $$('#filters .filter').forEach(b=>b.textContent=b.dataset.filter==='all'?t('All','الكل'):cat(b.dataset.filter));
-  $('#languageBtn').textContent=t('عربي','English');$('#languageSelect').value=l;
+  $('#languageBtn').innerHTML=`<span class="${l==='ar'?'on':''}">عربي</span> <span class="${l==='en'?'on':''}">EN</span>`;$('#languageSelect').value=l;
   $('#itemName').placeholder=t('Item name','اسم القطعة');
   render();
 }
@@ -278,23 +279,34 @@ function detectColor(src){return new Promise((ok,fail)=>{
 })}
 setLang(lang);
 
-// News from GDELT (free, no key). Titles come from outside sites, so they are escaped.
+// News: Google News (through rss2json) first, GDELT as a backup. Outside text is escaped.
 let topic='fashion';
+const getJSON=async url=>{const c=new AbortController(),id=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(url,{signal:c.signal});return await r.json()}finally{clearTimeout(id)}};
+const query=()=>topic==='ai'?t('fashion "artificial intelligence"','الموضة الذكاء الاصطناعي'):t('fashion','موضة الأزياء');
+const googleParams=()=>'q='+encodeURIComponent(query())+t('&hl=en-US&gl=US&ceid=US:en','&hl=ar&gl=MA&ceid=MA:ar');
+const SOURCES=[
+  async()=>{const d=await getJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://news.google.com/rss/search?'+googleParams()));
+    return (d.items||[]).slice(0,15).map(a=>({url:a.link,title:a.title,info:String(a.pubDate).slice(0,10)}))},
+  async()=>{const q=(topic==='ai'?'fashion "artificial intelligence"':'fashion')+' sourcelang:'+t('english','arabic');
+    const d=await getJSON('https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&sort=datedesc&maxrecords=15&timespan=1month&query='+encodeURIComponent(q));
+    return (d.articles||[]).map(a=>({url:a.url,title:a.title,info:a.domain}))}
+];
 async function loadNews(){
-  const box=$('#newsList'),key='vestiq.news.'+lang+topic;
-  const show=list=>box.innerHTML=list.filter(a=>/^https?:/.test(a.url)).map(a=>`<a class="news-card" href="${esc(a.url)}" target="_blank" rel="noopener"><b>${esc(a.title)}</b><small>${esc(a.domain)} · ${a.seendate.slice(0,4)}-${a.seendate.slice(4,6)}-${a.seendate.slice(6,8)}</small></a>`).join('');
+  const box=$('#newsList'),wanted=lang+topic,key='vestiq.news2.'+wanted;
+  const more=`<a class="news-card" href="https://news.google.com/search?${esc(googleParams())}" target="_blank" rel="noopener"><b>${t('Open this topic in Google News','افتح الموضوع في أخبار Google')}</b></a>`;
+  const show=list=>box.innerHTML=list.filter(a=>/^https?:/.test(a.url)).map(a=>`<a class="news-card" href="${esc(a.url)}" target="_blank" rel="noopener"><b>${esc(a.title)}</b><small>${esc(a.info)}</small></a>`).join('')+more;
   let old=null;try{old=JSON.parse(localStorage.getItem(key))}catch(e){}
-  if(old)show(old.list);else box.innerHTML=`<p class="empty-state">${t('Loading…','جاري التحميل…')}</p>`;
+  if(old)show(old.list);else box.innerHTML=`<p class="empty-state">${t('Loading…','جاري التحميل…')}</p>`+more;
   if(old&&Date.now()-old.at<18e5)return;
-  const q=(topic==='ai'?'fashion "artificial intelligence"':'fashion')+' sourcelang:'+(lang==='ar'?'arabic':'english');
-  const wanted=lang+topic;
-  try{
-    const res=await fetch('https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&sort=datedesc&maxrecords=15&timespan=1month&query='+encodeURIComponent(q));
-    const list=(await res.json()).articles||[];
-    if(wanted!==lang+topic)return;
-    if(!list.length)throw 0;
-    show(list);try{localStorage.setItem(key,JSON.stringify({at:Date.now(),list}))}catch(e){}
-  }catch(e){if(!old&&wanted===lang+topic)box.innerHTML=`<p class="empty-state">${t('Could not load news. Check the internet and try again in a minute.','ما قدرناش نجيبو الأخبار. تأكد من الأنترنت وعاود بعد دقيقة.')}</p>`}
+  for(const source of SOURCES){
+    try{
+      const list=await source();
+      if(wanted!==lang+topic)return;
+      if(list.length){show(list);try{localStorage.setItem(key,JSON.stringify({at:Date.now(),list}))}catch(e){}return}
+    }catch(e){}
+  }
+  if(!old&&wanted===lang+topic)box.innerHTML=`<p class="empty-state">${t('News could not load here. Use the link below.','ما تحملاتش الأخبار هنا. استعمل الرابط لتحت.')}</p>`+more;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
