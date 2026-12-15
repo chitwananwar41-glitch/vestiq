@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="VESTIQ — your personal AI fashion stylist.">
+  <title>VESTIQ — AI Personal Stylist</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap');
+:root{--bg:#111014;--surface:#1c1922;--surface2:#25212d;--line:#393342;--text:#f8f6fb;--muted:#aaa3b5;--purple:#9a70f5;--purple2:#c5aaff;--danger:#ef8294}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;padding-bottom:90px}body[dir=rtl]{font-family:"Cairo","DM Sans",sans-serif}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 760px)/2));border-bottom:1px solid #292530;position:sticky;top:0;background:#111014ed;backdrop-filter:blur(14px);z-index:5}.brand{font-size:25px;font-weight:800;letter-spacing:2px;color:white;text-decoration:none}.brand span{color:var(--purple)}.top-actions{display:flex;align-items:center;gap:12px}.tag,.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--purple2);font-weight:700}.icon-btn{border:1px solid var(--line);background:var(--surface2);color:white;border-radius:10px;padding:8px 12px}main{max-width:760px;margin:auto;padding:25px 20px 35px}.page{display:none}.page.active{display:block}.hero{min-height:270px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#211b2b,#15131a 65%);padding:27px;display:flex;align-items:center;position:relative;overflow:hidden}.hero-copy{position:relative;z-index:1;max-width:65%}h1{font-size:clamp(30px,7vw,47px);line-height:1.08;margin:12px 0}.hero h1{font-weight:800}.muted,.tiny-note{color:var(--muted);font-size:13px;line-height:1.6}.hero-art{position:absolute;right:-20px;top:20px;width:42%;height:90%;display:grid;place-items:center}.orb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4c1ff,#7950c8 45%,#342044 72%);filter:drop-shadow(0 0 45px #8656d877);opacity:.85}.art-label{position:absolute;font-size:11px;letter-spacing:3px;font-weight:800;color:#fff;text-align:center;transform:rotate(-12deg)}button{font:inherit;cursor:pointer}.primary-btn{border:0;border-radius:12px;background:var(--purple);color:white;font-weight:700;padding:13px 17px;margin-top:13px}.primary-btn:active{transform:scale(.98)}.full{width:100%}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 27px}.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;display:grid;gap:5px}.stat-icon{color:var(--purple2);font-size:20px}.stat-card strong{font-size:24px}.stat-card small,.quick-card small{color:var(--muted);font-size:11px}.section-heading,.page-heading{display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px}.section-heading h2{margin:4px 0;font-size:22px}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;color:white;display:grid;gap:8px}.quick-card span{color:var(--purple2);font-size:25px}.quick-card b{font-size:14px}.page-heading h1{font-size:32px;margin:5px 0}.count-pill{background:#30263e;color:var(--purple2);font-size:10px;font-weight:700;padding:8px 10px;border-radius:30px}.add-form,.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:17px}.upload-box{border:1px dashed #7659a7;border-radius:14px;min-height:125px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:white;cursor:pointer}.upload-symbol{font-size:28px;color:var(--purple2)}.upload-box small{font-size:11px;color:var(--muted)}#photoInput{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}#previews{display:flex;gap:8px;overflow-x:auto;margin-top:10px}#previews img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}input,select{width:100%;background:#131118;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:13px;min-width:0}input::placeholder{color:#88818f}.tiny-note{font-size:11px}.filter-row{display:flex;gap:7px;overflow:auto;padding:5px 0 13px}.filter{white-space:nowrap;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--muted);padding:8px 12px;font-size:11px}.filter.active{background:#392b51;color:white;border-color:#7959b5}.wardrobe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.item-card img{width:100%;height:155px;object-fit:cover;background:#292431}.item-info{padding:10px}.item-info b{display:block;font-size:13px;overflow-wrap:anywhere}.item-info small{color:var(--muted);font-size:10px}.delete-item{float:right;border:0;background:transparent;color:var(--danger);font-size:17px}.empty-state,.result-placeholder{text-align:center;color:var(--muted);padding:30px 12px;font-size:13px;line-height:1.6}.empty-state.hidden{display:none}.sparkle{font-size:32px;color:var(--purple2)}.panel label{display:block;font-size:12px;font-weight:700;margin:12px 0 7px}.panel select{margin-bottom:6px}.outfit-result{margin:16px 0}.result-placeholder span{font-size:35px;color:var(--purple2)}.outfit-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}.outfit-card h3{margin:4px 0 12px}.outfit-items{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.outfit-piece{background:var(--surface2);border-radius:10px;overflow:hidden}.outfit-piece img{width:100%;height:115px;object-fit:cover}.outfit-piece div{padding:8px;font-size:11px}.outfit-piece small{display:block;color:var(--muted);margin-top:3px}.profile-card{text-align:center;padding:25px;background:linear-gradient(145deg,#292035,#19161f);border:1px solid var(--line);border-radius:18px;margin-bottom:15px}.avatar{width:65px;height:65px;border-radius:50%;background:var(--purple);display:grid;place-items:center;font-size:30px;font-weight:800;margin:auto}.profile-card h2{font-size:15px;letter-spacing:2px}.profile-card p{color:var(--muted);font-size:12px}.settings-panel{display:grid;gap:10px}.settings-panel h3{margin:2px 0 8px}.secondary-btn,.danger-btn{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface2);color:white}.danger-btn{color:#ff9aaa;border-color:#67404a}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#19161fee;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:9px 10px max(9px,env(safe-area-inset-bottom));z-index:6}.nav-btn{width:min(22%,130px);border:0;background:transparent;color:var(--muted);display:grid;justify-items:center;gap:3px;padding:6px;border-radius:10px}.nav-btn span{font-size:20px}.nav-btn small{font-size:10px}.nav-btn.active{color:var(--purple2);background:#30263e}.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,15px);opacity:0;background:#eee8fa;color:#17131d;padding:10px 16px;border-radius:10px;font-size:12px;transition:.2s;z-index:10;pointer-events:none;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}body[dir=rtl] .quick-card{text-align:right}body[dir=rtl] .hero-art{right:auto;left:-20px}body[dir=rtl] .hero-copy{margin-left:auto}body[dir=rtl] .delete-item{float:left}
+@media(min-width:650px){.wardrobe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.item-card img{height:190px}.hero{min-height:320px}.hero-art{width:35%}}
+@media(max-width:390px){main{padding:18px 13px}.hero{padding:19px;min-height:245px}.hero-copy{max-width:72%}.orb{width:140px;height:140px}.form-row{grid-template-columns:1fr}.tag{display:none}}
+
+.item-info select{margin-top:6px;padding:7px}
+.nav-btn{width:auto;flex:1;max-width:130px}.news-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;color:var(--text);text-decoration:none;line-height:1.6}.news-card b{display:block;font-size:14px}.news-card small{color:var(--muted);font-size:11px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VESTIQ home">VESTIQ<span>.</span></a>
+    <div class="top-actions">
+      <span class="tag">AI PERSONAL STYLIST</span>
+      <button id="languageBtn" class="icon-btn" type="button" aria-label="Change language">عربي</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-en="YOUR WARDROBE, REIMAGINED" data-ar="خزانتك، بأسلوب جديد">YOUR WARDROBE, REIMAGINED</p>
+          <h1 data-en="Dress better.<br>Every day." data-ar="أناقتك تبدأ<br>من هنا.">Dress better.<br>Every day.</h1>
+          <p class="muted" data-en="Build outfits from clothes you already own." data-ar="نسّق إطلالات من الملابس التي تمتلكها بالفعل.">Build outfits from clothes you already own.</p>
+          <button class="primary-btn" data-go="stylist" data-en="✦ Create my outfit" data-ar="✦ نسّق لي إطلالة">✦ Create my outfit</button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="art-label">STYLE<br>IS PERSONAL</div></div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">▧</span><strong id="homeCount">0</strong><small data-en="Wardrobe items" data-ar="قطعة في الخزانة">Wardrobe items</small></article>
+        <article class="stat-card"><span class="stat-icon">✦</span><strong>V</strong><small data-en="Your style space" data-ar="مساحتك للأناقة">Your style space</small></article>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow" data-en="GET STARTED" data-ar="ابدأ الآن">GET STARTED</p><h2 data-en="Your style studio" data-ar="استوديو الأناقة">Your style studio</h2></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="wardrobe"><span>▤</span><b data-en="My Wardrobe" data-ar="خزانة ملابسي">My Wardrobe</b><small data-en="Add and organize clothes" data-ar="أضف ملابسك ونظّمها">Add and organize clothes</small></button>
+        <button class="quick-card" data-go="stylist"><span>✧</span><b data-en="AI Stylist" data-ar="منسّق الأزياء">AI Stylist</b><small data-en="Create a new combination" data-ar="أنشئ تنسيقاً جديداً">Create a new combination</small></button>
+      </div>
+    </section>
+
+    <section id="wardrobePage" class="page">
+      <div class="page-heading"><div><p class="eyebrow" data-en="YOUR COLLECTION" data-ar="مجموعتك">YOUR COLLECTION</p><h1 data-en="My Wardrobe" data-ar="خزانة ملابسي">My Wardrobe</h1></div><span class="count-pill" id="wardrobeCount">0 ITEMS</span></div>
+      <form id="addForm" class="add-form">
+        <label class="upload-box" for="photoInput"><span class="upload-symbol">＋</span><b data-en="Add a clothing photo" data-ar="أضف صورة قطعة ملابس">Add a clothing photo</b><small data-en="Choose an image from your phone" data-ar="اختر صورة من هاتفك">Choose an image from your phone</small></label>
+        <input id="photoInput" type="file" accept="image/*" multiple>
+        <div id="previews"></div>
+        <p id="aiStatus" class="tiny-note" role="status"></p>
+        <div class="form-row">
+          <input id="itemName" type="text" maxlength="40" placeholder="Item name / اسم القطعة">
+          <select id="itemCategory" aria-label="Category">
+            <option value="auto">Auto type / النوع تلقائي</option><option value="tops">Tops / قمصان</option><option value="bottoms">Bottoms / سراويل</option><option value="shoes">Shoes / أحذية</option><option value="outerwear">Outerwear / جاكيتات</option><option value="accessories">Accessories / إكسسوارات</option>
+          </select>
+        </div>
+        <div class="form-row"><select id="itemColor" aria-label="itemColor"><option value="auto">Auto color / اللون تلقائي</option><option value="black">Black / أسود</option><option value="white">White / أبيض</option><option value="grey">Grey / رمادي</option><option value="beige">Beige / بيج</option><option value="navy">Navy / كحلي</option><option value="denim">Denim / جينز</option><option value="blue">Blue / أزرق</option><option value="brown">Brown / بني</option><option value="green">Green / أخضر</option><option value="red">Red / أحمر</option><option value="pink">Pink / وردي</option><option value="yellow">Yellow / أصفر</option></select><select id="itemStyle" aria-label="itemStyle"><option value="any">Any occasion / كل المناسبات</option><option value="casual">Casual / يومي</option><option value="study">Study or work / دراسة أو عمل</option><option value="formal">Formal / رسمي</option><option value="sport">Sport / رياضي</option></select></div>
+        <button class="primary-btn full" type="submit" data-en="＋ Save to wardrobe" data-ar="＋ احفظ في الخزانة">＋ Save to wardrobe</button>
+        <p class="tiny-note" data-en="Your photos stay on this device in this prototype." data-ar="صورك تبقى محفوظة على هذا الجهاز في هذه النسخة التجريبية.">Your photos stay on this device in this prototype.</p>
+      </form>
+      <div class="filter-row" id="filters">
+        <button class="filter active" data-filter="all">All / الكل</button><button class="filter" data-filter="tops">Tops</button><button class="filter" data-filter="bottoms">Bottoms</button><button class="filter" data-filter="shoes">Shoes</button><button class="filter" data-filter="outerwear">Outerwear</button><button class="filter" data-filter="accessories">Accessories</button>
+      </div>
+      <div id="wardrobeGrid" class="wardrobe-grid"></div>
+      <p id="emptyState" class="empty-state" data-en="Your wardrobe is waiting. Add your first clothing photo above." data-ar="خزانتك تنتظرك. أضف أول صورة لملابسك من الأعلى.">Your wardrobe is waiting. Add your first clothing photo above.</p>
+    </section>
+
+    <section id="stylistPage" class="page">
+      <div class="page-heading"><div><p class="eyebrow" data-en="MADE FOR YOUR WARDROBE" data-ar="من ملابسك أنت">MADE FOR YOUR WARDROBE</p><h1 data-en="AI Stylist" data-ar="منسّق الأزياء">AI Stylist</h1></div><span class="sparkle">✦</span></div>
+      <div class="panel">
+        <label for="occasion" data-en="What's the occasion?" data-ar="ما هي المناسبة؟">What's the occasion?</label>
+        <select id="occasion"><option value="casual">Casual / يومي</option><option value="study">Study or work / دراسة أو عمل</option><option value="formal">Formal / رسمي</option><option value="sport">Sport / رياضي</option></select>
+        <button id="generateBtn" class="primary-btn full" type="button" data-en="✦ Generate my outfit" data-ar="✦ أنشئ إطلالتي">✦ Generate my outfit</button>
+      </div>
+      <div id="outfitResult" class="outfit-result">
+        <div class="result-placeholder"><span>✧</span><h3 data-en="Your next look starts here" data-ar="إطلالتك القادمة تبدأ هنا">Your next look starts here</h3><p data-en="Add clothes to your wardrobe, then ask VESTIQ to combine them." data-ar="أضف ملابسك إلى الخزانة، ثم اطلب من VESTIQ تنسيقها.">Add clothes to your wardrobe, then ask VESTIQ to combine them.</p></div>
+      </div>
+      <p class="tiny-note" data-en="Prototype note: outfit matching currently uses simple category rules. AI image recognition and personalized styling will be connected in a later phase." data-ar="ملاحظة: التنسيق هنا يعتمد حالياً على قواعد بسيطة. سنضيف تحليل الصور والتنسيق الذكي المتقدم في مرحلة لاحقة.">Prototype note: outfit matching currently uses simple category rules. AI image recognition and personalized styling will be connected in a later phase.</p>
+    </section>
+
+    <section id="newsPage" class="page">
+      <div class="page-heading"><h1 data-en="News" data-ar="آخر الأخبار">News</h1></div>
+      <div class="filter-row"><button class="filter active" data-topic="fashion" data-en="Fashion" data-ar="الموضة">Fashion</button><button class="filter" data-topic="ai" data-en="AI in fashion" data-ar="الذكاء الاصطناعي في الموضة">AI in fashion</button></div>
+      <div id="newsList"></div>
+    </section>
+
+    <section id="profilePage" class="page">
+      <div class="page-heading"><div><p class="eyebrow" data-en="YOUR SPACE" data-ar="مساحتك">YOUR SPACE</p><h1 data-en="Profile & Settings" data-ar="الملف والإعدادات">Profile & Settings</h1></div></div>
+      <div class="profile-card"><div class="avatar">V</div><h2>VESTIQ USER</h2><p data-en="Your personal style journey." data-ar="رحلتك الشخصية في عالم الأناقة.">Your personal style journey.</p></div>
+      <div class="panel settings-panel"><h3 data-en="App preferences" data-ar="تفضيلات التطبيق">App preferences</h3><label for="languageSelect" data-en="Language" data-ar="اللغة">Language</label><select id="languageSelect"><option value="en">English</option><option value="ar">العربية</option></select><button id="exportBtn" class="secondary-btn" data-en="Export wardrobe backup" data-ar="تصدير نسخة احتياطية">Export wardrobe backup</button><button id="clearBtn" class="danger-btn" data-en="Delete all wardrobe items" data-ar="حذف جميع الملابس">Delete all wardrobe items</button></div>
+      <p class="tiny-note" data-en="VESTIQ prototype. No account or cloud sync is enabled yet." data-ar="نسخة VESTIQ التجريبية. لم يتم تفعيل الحسابات أو المزامنة السحابية بعد.">VESTIQ prototype. No account or cloud sync is enabled yet.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-go="home"><span>⌂</span><small data-en="Home" data-ar="الرئيسية">Home</small></button>
+    <button class="nav-btn" data-go="wardrobe"><span>▤</span><small data-en="Wardrobe" data-ar="الخزانة">Wardrobe</small></button>
+    <button class="nav-btn" data-go="stylist"><span>✧</span><small data-en="Stylist" data-ar="المنسّق">Stylist</small></button>
+    <button class="nav-btn" data-go="news"><span>▦</span><small data-en="News" data-ar="الأخبار">News</small></button>
+    <button class="nav-btn" data-go="profile"><span>◉</span><small data-en="Profile" data-ar="حسابي">Profile</small></button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+'use strict';
+const KEY='vestiq.items', LANG='vestiq.lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let items=[], lang='en', filter='all';
+try{items=JSON.parse(localStorage.getItem(KEY))||[];lang=localStorage.getItem(LANG)||'en'}catch(e){}
+const t=(en,ar)=>lang==='ar'?ar:en;
+const CATS={tops:['Tops','قمصان'],bottoms:['Bottoms','سراويل'],shoes:['Shoes','أحذية'],outerwear:['Outerwear','جاكيتات'],accessories:['Accessories','إكسسوارات']};
+const cat=c=>t(...(CATS[c]||[c,c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NEUTRAL=['black','white','grey','beige','navy','denim'];
+const PAIRS=['blue-brown','green-brown','red-blue','pink-blue','yellow-blue','green-yellow','pink-green'];
+
+let timer;
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('show'),2500)}
+function save(next){
+  try{localStorage.setItem(KEY,JSON.stringify(next));items=next;return true}
+  catch(e){toast(t('Storage is full. Delete some items.','الذاكرة ممتلئة. احذف بعض القطع.'));return false}
+}
+function go(page){
+  $$('.page').forEach(p=>p.classList.toggle('active',p.id===page+'Page'));
+  $$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===page));
+  scrollTo(0,0);
+}
+function render(){
+  $('#homeCount').textContent=items.length;
+  $('#wardrobeCount').textContent=items.length+' '+t('ITEMS','قطعة');
+  const list=items.filter(i=>filter==='all'||i.cat===filter);
+  $('#wardrobeGrid').innerHTML=list.map(i=>`<article class="item-card"><img src="${i.img}" alt=""><div class="item-info"><button class="delete-item" data-id="${i.id}" aria-label="${t('Delete','حذف')}">×</button><b>${esc(i.name)}</b>${picker(i,'cat','#itemCategory')}${picker(i,'color','#itemColor')}</div></article>`).join('');
+  $('#emptyState').classList.toggle('hidden',list.length>0);
+}
+function picker(i,key,sel){
+  return `<select data-id="${i.id}" data-key="${key}">${$$(sel+' option').filter(o=>o.value!=='auto').map(o=>`<option value="${o.value}" ${o.value===i[key]?'selected':''}>${o.textContent}</option>`).join('')}</select>`;
+}
+function setLang(l){
+  lang=l;try{localStorage.setItem(LANG,l)}catch(e){}
+  document.documentElement.lang=l;document.body.dir=l==='ar'?'rtl':'ltr';
+  $$('[data-en]').forEach(el=>el.innerHTML=el.dataset[l]);
+  $$('option').forEach(o=>{if(o.closest('#languageSelect'))return;o.dataset.full??=o.textContent;const p=o.dataset.full.split(' / ');if(p[1])o.textContent=p[l==='ar'?1:0]});
+  $$('#filters .filter').forEach(b=>b.textContent=b.dataset.filter==='all'?t('All','الكل'):cat(b.dataset.filter));
+  $('#languageBtn').textContent=t('عربي','English');$('#languageSelect').value=l;
+  $('#itemName').placeholder=t('Item name','اسم القطعة');
+  render();
+}
+// Shrink photos so many of them fit in browser storage
+function shrink(file){return new Promise((ok,fail)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const k=Math.min(1,500/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*k;c.height=img.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.7))};
+  img.onerror=()=>{URL.revokeObjectURL(url);fail()};img.src=url;
+})}
+const matches=(a,b)=>NEUTRAL.includes(a)||NEUTRAL.includes(b)||a===b||PAIRS.includes(a+'-'+b)||PAIRS.includes(b+'-'+a);
+function generate(){
+  const occ=$('#occasion').value;
+  const of=c=>{const all=items.filter(i=>i.cat===c),fit=all.filter(i=>i.style===occ||i.style==='any');return fit.length?fit:all};
+  const tops=of('tops'),bottoms=of('bottoms'),box=$('#outfitResult');
+  if(!tops.length||!bottoms.length){const m=t('You have '+tops.length+' tops and '+bottoms.length+' trousers. Add at least one of each.','عندك '+tops.length+' قمصان و'+bottoms.length+' سراويل. خاصك على الأقل وحدة من كل نوع.');box.innerHTML=`<p class="result-placeholder">${m}</p>`;toast(m);box.scrollIntoView({block:'center'});return}
+  setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}));
+  const score=list=>{let s=Math.random();list.forEach((a,n)=>{if(a.style===occ)s+=3;list.slice(n+1).forEach(b=>s+=matches(a.color,b.color)?2:-3)});return s};
+  let combos=[];
+  tops.forEach(a=>bottoms.forEach(b=>{
+    const look=[a,b];
+    ['shoes','outerwear','accessories'].forEach(c=>{
+      if(c==='outerwear'&&occ==='sport')return;
+      const best=of(c).map(i=>[score([...look,i]),i]).sort((x,y)=>y[0]-x[0])[0];
+      if(best)look.push(best[1]);
+    });
+    combos.push({look,s:score(look)/look.length});
+  }));
+  combos.sort((a,b)=>b.s-a.s);
+  box.innerHTML=combos.slice(0,3).map(({look},n)=>{
+    const ok=look.every((a,i)=>look.slice(i+1).every(b=>matches(a.color,b.color)));
+    return `<article class="outfit-card"><h3>${t('Look','إطلالة')} ${n+1}</h3><div class="outfit-items">${look.map(i=>`<div class="outfit-piece"><img src="${i.img}" alt=""><div>${esc(i.name)}<small>${cat(i.cat)}</small></div></div>`).join('')}</div><p class="tiny-note">${ok?t('These colors work together.','هذه الألوان متناسقة.'):t('Bold color mix. Add neutral pieces for calmer looks.','ألوان جريئة. أضف قطعاً محايدة لتنسيق أهدأ.')}</p></article>`}).join('');
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)go(b.dataset.go);
+  if(b.dataset.filter){filter=b.dataset.filter;$$('#filters .filter').forEach(f=>f.classList.toggle('active',f===b));render()}
+  if(b.classList.contains('delete-item')&&save(items.filter(i=>i.id!==b.dataset.id))){render();$('#outfitResult').innerHTML=''}
+});
+let picked=[];
+function showPicked(){
+  $('#previews').innerHTML=picked.map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('');
+}
+// New picks are added to the earlier ones, for galleries that return one photo at a time
+$('#photoInput').onchange=e=>{
+  picked.push(...e.target.files);e.target.value='';showPicked();
+  toast(t('Photos selected: ','الصور المختارة: ')+picked.length);
+};
+$('#addForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(!picked.length)return toast(t('Choose a photo first.','اختر صورة أولاً.'));
+  const name=$('#itemName').value.trim(),c=$('#itemCategory').value,color=$('#itemColor').value,style=$('#itemStyle').value;
+  let done=0;const failed=[];$('#addForm button').disabled=true;
+  for(const [n,file] of picked.entries()){
+    try{
+      status(t('Recognizing ','كنتعرف على ')+(n+1)+'/'+picked.length+'…');
+      const img=await shrink(file);
+      const kind=c==='auto'?await detectKind(img):c,tone=color==='auto'?await detectColor(img):color;
+      const label=(name||cat(kind))+(picked.length>1||!name?' '+(items.length+1):'');
+      const item={id:Date.now()+'-'+n,name:label,cat:kind,color:tone,style,img};
+      if(save([item,...items]))done++;else failed.push(file);
+    }catch(err){failed.push(file)}
+  }
+  status(failed.length&&c==='auto'?t('Recognition failed. Check the internet, or choose the type yourself.','ما قدرتش نتعرف. تأكد من الأنترنت، أو اختار النوع بيدك.'):'');$('#addForm button').disabled=false;
+  picked=failed;showPicked();if(!failed.length)e.target.reset();render();
+  toast(t('Saved: ','تم حفظ: ')+done+(failed.length?t(', failed: ','، تعذر: ')+failed.length:''));
+};
+// Lets the user correct a wrong guess
+$('#wardrobeGrid').onchange=e=>{const {id,key}=e.target.dataset;if(key&&save(items.map(i=>i.id===id?{...i,[key]:e.target.value}:i)))render()};
+$('#generateBtn').onclick=generate;
+$('#languageBtn').onclick=()=>setLang(lang==='en'?'ar':'en');
+$('#languageSelect').onchange=e=>setLang(e.target.value);
+$('#clearBtn').onclick=()=>{
+  const b=$('#clearBtn');
+  if(!b.dataset.sure){b.dataset.sure=1;toast(t('Tap again to delete everything.','اضغط مرة أخرى لحذف كل شيء.'));setTimeout(()=>delete b.dataset.sure,3000);return}
+  if(save([])){render();$('#outfitResult').innerHTML='';toast(t('Deleted.','تم الحذف.'))}
+};
+$('#exportBtn').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:'application/json'}));a.download='vestiq-backup.json';a.click();
+};
+// Type: free CLIP model running in the browser (downloads on first use)
+const KINDS={'a t-shirt':'tops','a shirt':'tops','a sweater or hoodie':'tops','a pair of trousers':'bottoms','a pair of jeans':'bottoms','a pair of shorts':'bottoms','a pair of shoes':'shoes','sneakers':'shoes','a jacket or coat':'outerwear','a wrist watch':'accessories','a cap or hat':'accessories','a bag':'accessories','a belt':'accessories','sunglasses':'accessories'};
+let model;
+const status=m=>$('#aiStatus').textContent=m;
+function loadModel(){
+  model??=import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2').then(m=>{
+    m.env.allowLocalModels=false;
+    return m.pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32',{progress_callback:p=>{
+      if(p.status==='progress'&&p.file.endsWith('.onnx'))status(t('Downloading recognition tool (first time): ','تحميل أداة التعرف (أول مرة): ')+Math.round(p.progress)+'%')}});
+  }).catch(e=>{model=undefined;throw e});
+  return model;
+}
+async function detectKind(src){
+  const out=await (await loadModel())(src,Object.keys(KINDS));
+  return KINDS[out[0].label];
+}
+// Color: most common color in the middle of the photo, ignoring the background
+function colorName(r,g,b){
+  const max=Math.max(r,g,b),d=max-Math.min(r,g,b),v=max/255,s=max?d/max:0;
+  let h=!d?0:max===r?(g-b)/d:max===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;
+  if(v<.22)return'black';
+  if(s<.15)return v>.75?'white':v<.32?'black':'grey';
+  if(h>=18&&h<55&&s<.45&&v>.55)return'beige';
+  if(h>=10&&h<45)return'brown';
+  if(h>=45&&h<70)return'yellow';
+  if(h>=70&&h<170)return'green';
+  if(h>=170&&h<265)return v<.45?'navy':s<.55?'denim':'blue';
+  if(h>=265&&h<345)return'pink';
+  return v>.7&&s<.55?'pink':'red';
+}
+function detectColor(src){return new Promise((ok,fail)=>{
+  const img=new Image();img.onerror=fail;
+  img.onload=()=>{
+    const N=60,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.drawImage(img,0,0,N,N);
+    const d=x.getImageData(0,0,N,N).data,px=(i,j)=>[0,1,2].map(k=>d[(j*N+i)*4+k]);
+    const bg=[0,0,0];for(let i=0;i<N;i++)[[i,0],[i,N-1],[0,i],[N-1,i]].forEach(([a,b])=>px(a,b).forEach((v,k)=>bg[k]+=v/(4*N)));
+    const all={},fg={};let n=0,total=0;
+    for(let i=15;i<45;i++)for(let j=10;j<50;j++){const p=px(i,j),name=colorName(...p);total++;all[name]=(all[name]||0)+1;
+      if(Math.hypot(p[0]-bg[0],p[1]-bg[1],p[2]-bg[2])>40){fg[name]=(fg[name]||0)+1;n++}}
+    const votes=n>total*.15?fg:all;ok(Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0]);
+  };img.src=src;
+})}
+setLang(lang);
+
+// News from GDELT (free, no key). Titles come from outside sites, so they are escaped.
+let topic='fashion';
+async function loadNews(){
+  const box=$('#newsList'),key='vestiq.news.'+lang+topic;
+  const show=list=>box.innerHTML=list.filter(a=>/^https?:/.test(a.url)).map(a=>`<a class="news-card" href="${esc(a.url)}" target="_blank" rel="noopener"><b>${esc(a.title)}</b><small>${esc(a.domain)} · ${a.seendate.slice(0,4)}-${a.seendate.slice(4,6)}-${a.seendate.slice(6,8)}</small></a>`).join('');
+  let old=null;try{old=JSON.parse(localStorage.getItem(key))}catch(e){}
+  if(old)show(old.list);else box.innerHTML=`<p class="empty-state">${t('Loading…','جاري التحميل…')}</p>`;
+  if(old&&Date.now()-old.at<18e5)return;
+  const q=(topic==='ai'?'fashion "artificial intelligence"':'fashion')+' sourcelang:'+(lang==='ar'?'arabic':'english');
+  const wanted=lang+topic;
+  try{
+    const res=await fetch('https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&sort=datedesc&maxrecords=15&timespan=1month&query='+encodeURIComponent(q));
+    const list=(await res.json()).articles||[];
+    if(wanted!==lang+topic)return;
+    if(!list.length)throw 0;
+    show(list);try{localStorage.setItem(key,JSON.stringify({at:Date.now(),list}))}catch(e){}
+  }catch(e){if(!old&&wanted===lang+topic)box.innerHTML=`<p class="empty-state">${t('Could not load news. Check the internet and try again in a minute.','ما قدرناش نجيبو الأخبار. تأكد من الأنترنت وعاود بعد دقيقة.')}</p>`}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.topic){topic=b.dataset.topic;$$('[data-topic]').forEach(x=>x.classList.toggle('active',x===b))}
+  if(b.dataset.topic||b.dataset.go==='news')loadNews();
+});
+$('#languageBtn').addEventListener('click',()=>{if($('#newsPage').classList.contains('active'))loadNews()});
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
